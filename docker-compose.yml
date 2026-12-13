@@ -1,0 +1,62 @@
+name: biblioteca-auth
+
+services:
+  keycloak:
+    image: quay.io/keycloak/keycloak:26.8.2
+    container_name: keycloak
+    command:
+      - start-dev
+      - --import-realm
+      - --hostname=http://localhost:8180
+      - --hostname-backchannel-dynamic=true
+    environment:
+      KC_BOOTSTRAP_ADMIN_USERNAME: ${KC_ADMIN:-admin}
+      KC_BOOTSTRAP_ADMIN_PASSWORD: ${KC_ADMIN_PASSWORD:-admin}
+      KC_HEALTH_ENABLED: "true"
+    volumes:
+      - ./keycloak/realm-biblioteca.json:/opt/keycloak/data/import/realm-biblioteca.json:ro
+    ports:
+      - "8180:8080"
+    healthcheck:
+      # La imagen no trae curl: se consulta /health/ready (puerto de gestión 9000) con bash.
+      test: ["CMD-SHELL", "exec 3<>/dev/tcp/127.0.0.1/9000 && printf 'GET /health/ready HTTP/1.1\\r\\nHost: localhost\\r\\nConnection: close\\r\\n\\r\\n' >&3 && grep -q '\"UP\"' <&3"]
+      interval: 10s
+      timeout: 5s
+      retries: 30
+      start_period: 20s
+
+  api:
+    build: ./api
+    image: biblioteca-api:1.0
+    container_name: biblioteca-api
+    environment:
+      KEYCLOAK_EMISOR: http://localhost:8180/realms/biblioteca
+      KEYCLOAK_JWKS_URL: http://keycloak:8080/realms/biblioteca/protocol/openid-connect/certs
+      API_AUDIENCIA: biblioteca-api
+    ports:
+      - "8001:8001"
+    depends_on:
+      keycloak:
+        condition: service_healthy
+
+  web:
+    build: ./web
+    image: biblioteca-web:1.0
+    container_name: biblioteca-web
+    environment:
+      KEYCLOAK_URL_PUBLICA: http://localhost:8180
+      KEYCLOAK_URL_INTERNA: http://keycloak:8080
+      KEYCLOAK_REALM: biblioteca
+      KEYCLOAK_CLIENT_ID: biblioteca-web
+      KEYCLOAK_CLIENT_SECRET: ${KEYCLOAK_CLIENT_SECRET:-biblioteca-web-secreto-dev}
+      APP_URL: http://localhost:8000
+      API_URL: http://api:8001
+      API_AUDIENCIA: biblioteca-api
+      SESSION_SECRET: ${SESSION_SECRET:-cambia-este-secreto-en-produccion}
+    ports:
+      - "8000:8000"
+    depends_on:
+      keycloak:
+        condition: service_healthy
+      api:
+        condition: service_started

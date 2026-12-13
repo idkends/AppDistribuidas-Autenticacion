@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block titulo %}Administración · Biblioteca{% endblock %}
+{% block contenido %}
+<h1>Administración <span class="rol rol-admin">admin</span></h1>
+<div class="cifras">
+  <div class="cifra"><b>{{ resumen.libros }}</b><span>títulos</span></div>
+  <div class="cifra"><b>{{ resumen.disponibles }} / {{ resumen.ejemplares }}</b><span>ejemplares disponibles</span></div>
+  <div class="cifra"><b>{{ resumen.prestamos_activos }}</b><span>préstamos activos</span></div>
+  <div class="cifra"><b>{{ resumen.prestamos_totales }}</b><span>préstamos totales</span></div>
+  <div class="cifra"><b>{{ resumen.lectores_con_prestamos }}</b><span>lectores con préstamos</span></div>
+</div>
+<h2>Sesiones activas en la aplicación web</h2>
+<table>
+  <thead><tr><th>Usuario</th><th>Roles</th><th>Inicio de sesión</th></tr></thead>
+  <tbody>
+  {% for s in sesiones %}
+    <tr><td>{{ s.usuario }}</td><td>{% for r in s.roles %}<span class="rol rol-{{ r }}">{{ r }}</span>{% endfor %}</td><td>{{ s.desde }}</td></tr>
+  {% endfor %}
+  </tbody>
+</table>
+<p class="nota">Los usuarios y roles se administran en la consola de Keycloak: <a href="http://localhost:8180/admin/master/console/#/biblioteca/users" target="_blank">localhost:8180/admin</a>.</p>
+{% endblock %}

@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block titulo %}Biblioteca Universitaria{% endblock %}</title>
+  <link rel="stylesheet" href="/static/estilos.css">
+</head>
+<body>
+<header class="barra">
+  <a class="marca" href="/">📚 Biblioteca Universitaria</a>
+  <nav>
+    {% if usuario %}
+      <a href="/catalogo">Catálogo</a>
+      {% if 'estudiante' in usuario.roles %}<a href="/prestamos">Mis préstamos</a>{% endif %}
+      {% if 'bibliotecario' in usuario.roles %}<a href="/gestion">Gestión de préstamos</a>{% endif %}
+      {% if 'admin' in usuario.roles %}<a href="/admin">Administración</a>{% endif %}
+      <a href="/mi-sesion">Mi sesión</a>
+    {% endif %}
+  </nav>
+  <div class="cuenta">
+    {% if usuario %}
+      <span class="quien">{{ usuario.nombre }}
+        {% for r in usuario.roles %}<span class="rol rol-{{ r }}">{{ r }}</span>{% endfor %}
+      </span>
+      <a class="boton secundario" href="/logout">Cerrar sesión</a>
+    {% else %}
+      <a class="boton" href="/login">Iniciar sesión</a>
+    {% endif %}
+  </div>
+</header>
+<main>
+  {% if mensaje %}<div class="aviso">{{ mensaje }}</div>{% endif %}
+  {% block contenido %}{% endblock %}
+</main>
+<footer>Práctica de Aplicaciones Distribuidas · Autenticación con Keycloak (OpenID Connect) y FastAPI</footer>
+</body>
+</html>

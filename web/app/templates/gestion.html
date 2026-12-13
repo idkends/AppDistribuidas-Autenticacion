@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block titulo %}Gestión de préstamos · Biblioteca{% endblock %}
+{% block contenido %}
+<h1>Gestión de préstamos <span class="rol rol-bibliotecario">bibliotecario</span></h1>
+{% if prestamos %}
+<table>
+  <thead><tr><th>#</th><th>Lector</th><th>Libro</th><th>Fecha</th><th>Vence</th><th>Estado</th><th></th></tr></thead>
+  <tbody>
+  {% for p in prestamos %}
+    <tr><td>{{ p.id }}</td><td>{{ p.nombre }} <span class="nota">({{ p.usuario }})</span></td><td>{{ p.titulo }}</td>
+        <td>{{ p.fecha }}</td><td>{{ p.vence }}</td>
+        <td><span class="estado estado-{{ p.estado }}">{{ p.estado }}</span></td>
+        <td>{% if p.estado == 'activo' %}
+          <form method="post" action="/gestion/{{ p.id }}/devolucion"><button class="boton pequeno">Registrar devolución</button></form>
+        {% endif %}</td></tr>
+  {% endfor %}
+  </tbody>
+</table>
+{% else %}
+<p>No hay préstamos registrados.</p>
+{% endif %}
+{% endblock %}

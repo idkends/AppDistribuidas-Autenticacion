@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% block contenido %}
+{% if not usuario %}
+<section class="portada">
+  <h1>Catálogo y préstamos de la biblioteca</h1>
+  <p>Inicia sesión con tu cuenta institucional para consultar el catálogo, pedir libros prestados
+     o gestionar la biblioteca según tu rol. El inicio de sesión lo realiza <strong>Keycloak</strong>:
+     esta aplicación nunca ve tu contraseña.</p>
+  <a class="boton grande" href="/login">Iniciar sesión con Keycloak</a>
+  <div class="tarjetas">
+    <div class="tarjeta"><h3>Estudiante</h3><p>Consulta el catálogo, solicita préstamos y revisa los tuyos.</p></div>
+    <div class="tarjeta"><h3>Bibliotecario</h3><p>Registra libros nuevos y gestiona las devoluciones.</p></div>
+    <div class="tarjeta"><h3>Administrador</h3><p>Ve el resumen de la biblioteca y las sesiones activas.</p></div>
+  </div>
+</section>
+{% else %}
+<section>
+  <h1>Hola, {{ usuario.nombre }}</h1>
+  <p>Iniciaste sesión como <strong>{{ usuario.usuario }}</strong> ({{ usuario.correo }}).
+     Tus roles en Keycloak son: {% for r in usuario.roles %}<span class="rol rol-{{ r }}">{{ r }}</span>{% endfor %}</p>
+  <div class="tarjetas">
+    <a class="tarjeta enlace" href="/catalogo"><h3>Catálogo</h3><p>Disponible para cualquier usuario autenticado.</p></a>
+    {% if 'estudiante' in usuario.roles %}<a class="tarjeta enlace" href="/prestamos"><h3>Mis préstamos</h3><p>Solo rol <em>estudiante</em>.</p></a>{% endif %}
+    {% if 'bibliotecario' in usuario.roles %}<a class="tarjeta enlace" href="/gestion"><h3>Gestión de préstamos</h3><p>Solo rol <em>bibliotecario</em>.</p></a>{% endif %}
+    {% if 'admin' in usuario.roles %}<a class="tarjeta enlace" href="/admin"><h3>Administración</h3><p>Solo rol <em>admin</em>.</p></a>{% endif %}
+    <a class="tarjeta enlace" href="/mi-sesion"><h3>Mi sesión</h3><p>Ver el token JWT emitido por Keycloak.</p></a>
+  </div>
+</section>
+{% endif %}
+{% endblock %}

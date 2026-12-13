@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+{% block titulo %}Catálogo · Biblioteca{% endblock %}
+{% block contenido %}
+<h1>Catálogo</h1>
+<p class="nota">Datos obtenidos de la API con tu token de acceso (Bearer).</p>
+<table>
+  <thead><tr><th>#</th><th>Título</th><th>Autor</th><th>Año</th><th>Disponibles</th>{% if 'estudiante' in usuario.roles %}<th></th>{% endif %}</tr></thead>
+  <tbody>
+  {% for l in libros %}
+    <tr>
+      <td>{{ l.id }}</td><td>{{ l.titulo }}</td><td>{{ l.autor }}</td><td>{{ l.anio }}</td>
+      <td><span class="disp {% if l.disponibles == 0 %}agotado{% endif %}">{{ l.disponibles }} / {{ l.ejemplares }}</span></td>
+      {% if 'estudiante' in usuario.roles %}
+      <td>
+        <form method="post" action="/prestamos">
+          <input type="hidden" name="libro_id" value="{{ l.id }}">
+          <button class="boton pequeno" {% if l.disponibles == 0 %}disabled{% endif %}>Solicitar préstamo</button>
+        </form>
+      </td>
+      {% endif %}
+    </tr>
+  {% endfor %}
+  </tbody>
+</table>
+
+{% if 'bibliotecario' in usuario.roles %}
+<h2>Registrar libro <span class="rol rol-bibliotecario">bibliotecario</span></h2>
+<form class="formulario" method="post" action="/catalogo/libros">
+  <label>Título <input name="titulo" required minlength="2"></label>
+  <label>Autor <input name="autor" required minlength="2"></label>
+  <label>Año <input name="anio" type="number" min="1450" max="2100" required></label>
+  <label>Ejemplares <input name="ejemplares" type="number" min="1" max="50" value="1" required></label>
+  <button class="boton">Registrar</button>
+</form>
+{% endif %}
+{% endblock %}

@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block titulo %}{{ titulo }} · Biblioteca{% endblock %}
+{% block contenido %}
+<section class="error">
+  <div class="codigo">{{ codigo }}</div>
+  <h1>{{ titulo }}</h1>
+  <p>{{ detalle }}</p>
+  <a class="boton secundario" href="/">Volver al inicio</a>
+</section>
+{% endblock %}

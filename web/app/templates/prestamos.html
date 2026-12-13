@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block titulo %}Mis préstamos · Biblioteca{% endblock %}
+{% block contenido %}
+<h1>Mis préstamos <span class="rol rol-estudiante">estudiante</span></h1>
+{% if prestamos %}
+<table>
+  <thead><tr><th>#</th><th>Libro</th><th>Fecha</th><th>Vence</th><th>Estado</th></tr></thead>
+  <tbody>
+  {% for p in prestamos %}
+    <tr><td>{{ p.id }}</td><td>{{ p.titulo }}</td><td>{{ p.fecha }}</td><td>{{ p.vence }}</td>
+        <td><span class="estado estado-{{ p.estado }}">{{ p.estado }}</span></td></tr>
+  {% endfor %}
+  </tbody>
+</table>
+{% else %}
+<p>Todavía no tienes préstamos. Solicita uno desde el <a href="/catalogo">catálogo</a>.</p>
+{% endif %}
+{% endblock %}

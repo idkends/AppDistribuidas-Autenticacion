@@ -1,0 +1,93 @@
+{
+  "realm": "biblioteca",
+  "displayName": "Biblioteca Universitaria",
+  "enabled": true,
+  "sslRequired": "none",
+  "registrationAllowed": false,
+  "loginWithEmailAllowed": true,
+  "resetPasswordAllowed": false,
+  "rememberMe": false,
+  "bruteForceProtected": true,
+  "failureFactor": 5,
+  "accessTokenLifespan": 300,
+  "ssoSessionIdleTimeout": 1800,
+  "internationalizationEnabled": true,
+  "supportedLocales": ["es", "en"],
+  "defaultLocale": "es",
+  "roles": {
+    "realm": [
+      { "name": "estudiante", "description": "Consulta el catálogo y solicita préstamos" },
+      { "name": "bibliotecario", "description": "Registra libros y gestiona todos los préstamos" },
+      { "name": "admin", "description": "Accede al panel de administración" }
+    ]
+  },
+  "clients": [
+    {
+      "clientId": "biblioteca-web",
+      "name": "Biblioteca - aplicación web",
+      "enabled": true,
+      "protocol": "openid-connect",
+      "publicClient": false,
+      "clientAuthenticatorType": "client-secret",
+      "secret": "biblioteca-web-secreto-dev",
+      "standardFlowEnabled": true,
+      "directAccessGrantsEnabled": false,
+      "implicitFlowEnabled": false,
+      "serviceAccountsEnabled": false,
+      "rootUrl": "http://localhost:8000",
+      "baseUrl": "/",
+      "redirectUris": ["http://localhost:8000/callback"],
+      "webOrigins": ["http://localhost:8000"],
+      "attributes": {
+        "pkce.code.challenge.method": "S256",
+        "post.logout.redirect.uris": "http://localhost:8000/*"
+      },
+      "protocolMappers": [
+        {
+          "name": "audiencia-biblioteca-api",
+          "protocol": "openid-connect",
+          "protocolMapper": "oidc-audience-mapper",
+          "consentRequired": false,
+          "config": {
+            "included.custom.audience": "biblioteca-api",
+            "id.token.claim": "false",
+            "access.token.claim": "true",
+            "introspection.token.claim": "true"
+          }
+        }
+      ]
+    }
+  ],
+  "users": [
+    {
+      "username": "ana.estudiante",
+      "enabled": true,
+      "email": "ana.estudiante@biblioteca.test",
+      "emailVerified": true,
+      "firstName": "Ana",
+      "lastName": "Torres",
+      "credentials": [{ "type": "password", "value": "Estudiante123", "temporary": false }],
+      "realmRoles": ["estudiante", "default-roles-biblioteca"]
+    },
+    {
+      "username": "luis.bibliotecario",
+      "enabled": true,
+      "email": "luis.bibliotecario@biblioteca.test",
+      "emailVerified": true,
+      "firstName": "Luis",
+      "lastName": "Andrade",
+      "credentials": [{ "type": "password", "value": "Biblio123", "temporary": false }],
+      "realmRoles": ["bibliotecario", "default-roles-biblioteca"]
+    },
+    {
+      "username": "carla.admin",
+      "enabled": true,
+      "email": "carla.admin@biblioteca.test",
+      "emailVerified": true,
+      "firstName": "Carla",
+      "lastName": "Mena",
+      "credentials": [{ "type": "password", "value": "Admin123", "temporary": false }],
+      "realmRoles": ["admin", "bibliotecario", "default-roles-biblioteca"]
+    }
+  ]
+}

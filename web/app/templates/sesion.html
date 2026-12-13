@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block titulo %}Mi sesión · Biblioteca{% endblock %}
+{% block contenido %}
+<h1>Mi sesión</h1>
+<p>Este es el <strong>token de acceso</strong> (JWT) que Keycloak emitió para ti. La aplicación lo envía a la API
+   en la cabecera <code>Authorization: Bearer</code>, y la API lo valida con la clave pública del realm (RS256).
+   Expira en <strong>{{ expira_en }} s</strong>; la web lo renueva automáticamente con el refresh token.</p>
+<div class="columnas">
+  <div><h3>Cabecera</h3><pre>{{ cabecera }}</pre></div>
+  <div><h3>Datos (claims) principales</h3><pre>{{ claims }}</pre></div>
+</div>
+<h3>Token codificado</h3>
+<pre class="token" id="token">{{ token }}</pre>
+<button class="boton pequeno" onclick="navigator.clipboard.writeText(document.getElementById('token').innerText)">Copiar token</button>
+{% endblock %}

@@ -1,0 +1,69 @@
+:root {
+  --fondo: #f6f7f9; --texto: #1d2433; --suave: #5b6475; --linea: #e2e5ea;
+  --primario: #1f5f8b; --primario-osc: #174a6c; --blanco: #fff;
+  --estudiante: #2e7d32; --bibliotecario: #8a5a00; --admin: #a12a2a;
+}
+* { box-sizing: border-box; }
+body { margin: 0; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+       background: var(--fondo); color: var(--texto); line-height: 1.5; }
+a { color: var(--primario); }
+.barra { display: flex; align-items: center; gap: 24px; padding: 12px 32px; background: var(--blanco);
+         border-bottom: 1px solid var(--linea); }
+.marca { font-weight: 700; font-size: 1.1rem; text-decoration: none; color: var(--texto); }
+.barra nav { display: flex; gap: 18px; flex: 1; }
+.barra nav a { text-decoration: none; color: var(--suave); font-weight: 500; }
+.barra nav a:hover { color: var(--primario); }
+.cuenta { display: flex; align-items: center; gap: 12px; }
+.quien { font-size: .92rem; }
+main { max-width: 1050px; margin: 32px auto; padding: 0 24px; }
+footer { text-align: center; color: var(--suave); font-size: .85rem; padding: 32px; }
+h1 { font-size: 1.7rem; margin: 0 0 12px; }
+h2 { font-size: 1.25rem; margin-top: 36px; }
+.boton { display: inline-block; background: var(--primario); color: var(--blanco); border: 0;
+         padding: 8px 16px; border-radius: 6px; text-decoration: none; font: inherit; font-weight: 600;
+         cursor: pointer; }
+.boton:hover { background: var(--primario-osc); }
+.boton.secundario { background: transparent; color: var(--primario); border: 1px solid var(--primario); }
+.boton.grande { padding: 12px 24px; font-size: 1.05rem; margin: 8px 0 28px; }
+.boton.pequeno { padding: 4px 10px; font-size: .85rem; }
+.boton:disabled { background: #b8bec8; cursor: not-allowed; }
+.aviso { background: #e8f1f8; border-left: 4px solid var(--primario); padding: 10px 14px;
+         border-radius: 4px; margin-bottom: 20px; }
+.rol { display: inline-block; font-size: .75rem; font-weight: 600; padding: 1px 8px; margin-left: 4px;
+       border-radius: 10px; color: var(--blanco); vertical-align: middle; }
+.rol-estudiante { background: var(--estudiante); }
+.rol-bibliotecario { background: var(--bibliotecario); }
+.rol-admin { background: var(--admin); }
+.portada p { max-width: 680px; color: var(--suave); font-size: 1.05rem; }
+.tarjetas { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; margin-top: 20px; }
+.tarjeta { background: var(--blanco); border: 1px solid var(--linea); border-radius: 8px; padding: 16px 18px; }
+.tarjeta h3 { margin: 0 0 6px; font-size: 1.05rem; }
+.tarjeta p { margin: 0; color: var(--suave); font-size: .92rem; }
+.tarjeta.enlace { text-decoration: none; color: inherit; }
+.tarjeta.enlace:hover { border-color: var(--primario); }
+table { width: 100%; border-collapse: collapse; background: var(--blanco); border: 1px solid var(--linea);
+        border-radius: 8px; overflow: hidden; }
+th, td { text-align: left; padding: 9px 12px; border-bottom: 1px solid var(--linea); font-size: .94rem; }
+th { background: #eef1f5; font-weight: 600; }
+td form { margin: 0; }
+.nota { color: var(--suave); font-size: .88rem; }
+.disp { font-weight: 600; color: var(--estudiante); }
+.disp.agotado { color: var(--admin); }
+.estado { font-size: .8rem; font-weight: 600; padding: 2px 8px; border-radius: 10px; }
+.estado-activo { background: #e3f1e4; color: var(--estudiante); }
+.estado-devuelto { background: #eceff3; color: var(--suave); }
+.formulario { display: flex; flex-wrap: wrap; gap: 12px; align-items: flex-end; background: var(--blanco);
+              border: 1px solid var(--linea); border-radius: 8px; padding: 16px; }
+.formulario label { display: flex; flex-direction: column; font-size: .85rem; color: var(--suave); gap: 4px; }
+.formulario input { padding: 7px 9px; border: 1px solid #c9ced6; border-radius: 5px; font: inherit; }
+.cifras { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 14px; }
+.cifra { background: var(--blanco); border: 1px solid var(--linea); border-radius: 8px; padding: 16px; }
+.cifra b { display: block; font-size: 1.6rem; }
+.cifra span { color: var(--suave); font-size: .88rem; }
+.columnas { display: grid; grid-template-columns: 1fr 1.6fr; gap: 16px; }
+pre { background: #1e2330; color: #d7e0ee; padding: 14px; border-radius: 8px; overflow-x: auto;
+      font-size: .84rem; margin: 0 0 12px; }
+pre.token { white-space: pre-wrap; word-break: break-all; max-height: 160px; }
+code { background: #eceff3; padding: 1px 5px; border-radius: 4px; }
+.error { text-align: center; padding: 48px 0; }
+.error .codigo { font-size: 4rem; font-weight: 800; color: var(--admin); }
